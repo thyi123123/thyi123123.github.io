@@ -280,6 +280,22 @@ function renderSustainability() {
 }
 
 
+function renderCertifications() {
+  return pageHero("Certifications", "Contact our team for current quality, environmental and permit documentation.") +
+    '<section class="page"><a class="btn primary" href="#contact">Request documentation</a></section>';
+}
+
+function renderNews() {
+  return pageHero("News & Insights", "Industry news and metal market updates.") +
+    '<section class="page grid three">' + newsCards(12) + '</section>';
+}
+
+function renderPrices() {
+  return pageHero("Metals Price Board", "Market references, not final scrap settlement prices.") +
+    '<section class="page"><div class="price-table-wrap"><table class="price-table"><thead><tr><th>Metal</th><th>Symbol</th><th>Reference price</th><th>24h move</th><th>Unit</th></tr></thead><tbody>' +
+    renderPriceRows() + '</tbody></table></div></section>';
+}
+
 function contactForm() {
   return `<form class="card form">
     <label class="field"><span>Name</span><input type="text" name="name" autocomplete="name"></label>
