@@ -3,7 +3,6 @@ const assets = {
   facility: "assets/facility-overview.png",
   copper: "assets/material-copper.png",
   aluminum: "assets/material-aluminum.png",
-  electronics: "assets/electronics-recycling.png"
 };
 
 const services = [
@@ -46,7 +45,7 @@ const services = [
     slug: "international-metal-trading",
     title: "International Metal Trading",
     summary: "Export channels for inspected, packed, and documented metal commodities.",
-    image: assets.electronics,
+    image: assets.hero,
     bullets: ["Quality control", "Container loading", "Documentation and customs coordination"]
   }
 ];
@@ -60,17 +59,21 @@ const materials = [
   { slug: "lead", title: "Lead", image: assets.facility, forms: ["Sheets", "Weights", "Cable lead", "Industrial scrap"], process: "Handled with strict containment, documentation, and approved downstream recovery partners." },
   { slug: "iron-steel", title: "Iron & Steel", image: assets.hero, forms: ["Structural steel", "Machinery", "Plate", "Turnings"], process: "Cut, sheared, sorted, and loaded for steel mills and export streams." },
   { slug: "cables-motors", title: "Cables & Motors", image: assets.copper, forms: ["Insulated cable", "Electric motors", "Transformers", "Harnesses"], process: "Recovered through grading, dismantling, and separation of copper, steel, and insulation fractions." },
-  { slug: "electronic-waste", title: "Electronic Waste", image: assets.electronics, forms: ["Boards", "Servers", "Power supplies", "Telecom equipment"], process: "Asset streams are sorted, depolluted, and sent to compliant downstream processors." }
 ];
 
-const industries = ["Manufacturing", "Construction", "Electronics", "Telecommunications", "Automotive", "Energy", "Infrastructure"];
+const industries = ["Manufacturing", "Construction", "Telecommunications", "Automotive", "Energy", "Infrastructure"];
 
-const news = [
-  ["Copper market updates", "How volatility in copper demand affects scrap planning and contract timing."],
-  ["Recycling tips", "Practical steps for cleaner scrap segregation and higher recovery value."],
-  ["Sustainability news", "Why industrial recycling is becoming a measurable ESG contributor."],
-  ["Industry developments", "Export quality expectations and documentation trends for metal commodities."]
-];
+function newsCards(limit) {
+  return window.irNews.slice(0, limit).map(({date,title,url,source}) => {
+    const link = document.createElement("a");
+    link.className = "arrow-link";
+    link.textContent = title;
+    link.href = new URL(url).protocol === "https:" ? url : "#news";
+    const label = document.createElement("small");
+    label.textContent = source + " | " + date;
+    return '<article class="card article">' + label.outerHTML + '<h3>' + link.outerHTML + '</h3></article>';
+  }).join("");
+}
 
 function cardGrid(items, type) {
   return `<div class="grid three">${items.map(item => `
@@ -88,12 +91,13 @@ function pricesPreview() {
     <section class="band">
       <div class="section">
         <div class="section-head">
-          <div><span class="eyebrow">Market pricing</span><h2>Metal prices API</h2></div>
-        <p>Track indicative market values for common recyclable metals. Prices are cached locally and refreshed about every 8 hours.</p>
+          <div><span class="eyebrow">Market pricing</span><h2>Metal reference prices</h2></div>
+        <p>Track indicative market values for common recyclable metals. Sources and price dates are listed below.</p>
         </div>
-        <div class="price-ticker" data-price-preview>
-          <article class="price-card skeleton"><span>Loading</span><strong>Metal prices</strong><small>Checking API</small></article>
-        </div>
+        <div class="price-table-wrap"><table class="price-table">
+          <thead><tr><th>Metal</th><th>Symbol</th><th>Reference price</th><th>24h move</th><th>Unit</th></tr></thead>
+          <tbody data-price-table>${renderPriceRows()}</tbody>
+        </table></div>
         <div class="button-row"><a class="btn primary" href="#prices">View Price Board</a><a class="btn secondary" href="#contact">Request Fixed Quote</a></div>
       </div>
     </section>`;
@@ -141,7 +145,7 @@ function renderHome() {
       <div class="section split">
         <div class="copy">
           <span class="eyebrow">Materials we recycle</span>
-          <h2>Non-ferrous, ferrous, cables, motors, and electronic scrap</h2>
+          <h2>Non-ferrous, ferrous, cables, and motors</h2>
           <p>Each load is graded, weighed, and documented clearly so suppliers can understand the value of their material and improve separation at source.</p>
           <ul class="pill-list">${materials.slice(0, 9).map(m => `<li>${m.title}</li>`).join("")}</ul>
         </div>
@@ -171,7 +175,16 @@ function renderHome() {
     </section>
     <section class="section">
       <div class="section-head"><div><span class="eyebrow">Latest news</span><h2>Market and recycling insights</h2></div><a class="arrow-link" href="#news">All articles</a></div>
-      <div class="grid four">${news.map((n, i) => `<article class="card article"><time>2026-0${i + 2}-15</time><h3>${n[0]}</h3><p>${n[1]}</p></article>`).join("")}</div>
+      <div class="grid three">${newsCards(3)}</div>
+    </section>
+    <section class="section">
+      <div class="section-head"><h2>Materials and facility gallery</h2></div>
+      <div class="grid four">${[
+        [assets.copper, "Copper", "#materials/copper"],
+        [assets.aluminum, "Aluminum", "#materials/aluminum"],
+        [assets.hero, "Metal yard", "#materials/iron-steel"],
+        [assets.facility, "Facility overview", "#about"]
+      ].map(([src, caption, href]) => `<a class="card" href="${href}"><img class="card-image" loading="lazy" src="${src}" alt=""><h3>${caption}</h3></a>`).join("")}</div>
     </section>
   `;
 }
@@ -213,7 +226,7 @@ function renderServices(slug) {
 
 function renderMaterials(slug) {
   if (slug) return renderDetail("Materials", materials, slug, "Accepted forms", item => item.forms, true);
-  return `${pageHero("Materials We Recycle", "Copper, aluminum, brass, stainless steel, alloys, lead, iron, cables, motors, and electronic waste.")}
+  return `${pageHero("Materials We Recycle", "Copper, aluminum, brass, stainless steel, alloys, lead, iron, cables, and motors.")}
     <section class="page">${cardGrid(materials, "material")}</section>`;
 }
 
@@ -246,7 +259,6 @@ function industryCopy(industry) {
   const copy = {
     Manufacturing: "Helping manufacturers efficiently manage production scrap and maximize recycling value.",
     Construction: "Processing demolition metals, structural steel, copper piping, and aluminum materials.",
-    Electronics: "Recovery of valuable metals from industrial electronic equipment and manufacturing waste.",
     Telecommunications: "Cable, equipment, rack, and infrastructure recovery for telecom projects.",
     Automotive: "Recycling automotive metals including engines, aluminum parts, catalytic converters where applicable, and steel components.",
     Energy: "Supporting renewable energy, electrical infrastructure, and industrial power projects through responsible recycling solutions.",
@@ -264,95 +276,9 @@ function renderSustainability() {
         <div class="kpi"><strong>100%</strong><span>Documented downstream partners</span></div>
         <div class="kpi"><strong>24/7</strong><span>Environmental controls mindset</span></div>
       </div>
-      <div class="grid three" style="margin-top:24px">
-        <article class="card"><h3>Environmental responsibility</h3><p>Metal recycling reduces landfill waste, conserves natural resources, and lowers energy consumption compared with primary metal production.</p></article>
-        <article class="card"><h3>Circular economy</h3><p>Recovered metals are processed and returned to manufacturers, creating a continuous cycle of reuse that supports sustainable industry.</p></article>
-        <article class="card"><h3>Our commitment</h3><p>We continuously improve our processes to ensure responsible handling of recyclable materials while maintaining high operational standards.</p></article>
-      </div>
     </section>`;
 }
 
-function renderCertifications() {
-  return `${pageHero("Certifications", "Documentation, permits, memberships, and quality standards that support responsible recycling.")}
-    <section class="page grid four">
-      ${["Quality", "ISO certificates", "Government permits", "Industry memberships"].map((title, i) => `<article class="card"><h3>${title}</h3><p>${["We are committed to maintaining professional standards throughout every stage of the recycling process.", "List ISO certifications here if applicable.", "List permits and local approvals here if applicable.", "List recycling and metal trade memberships here if applicable."][i]}</p></article>`).join("")}
-    </section>`;
-}
-
-function renderNews() {
-  return `${pageHero("News & Insights", "Market updates, recycling tips, sustainability notes, and industrial scrap developments.")}
-    <section class="page grid four">${news.concat(news).map((n, i) => `<article class="card article"><time>2026-${String((i % 6) + 1).padStart(2, "0")}-15</time><h3>${n[0]}</h3><p>${n[1]}</p><a class="arrow-link" href="#news">Read article</a></article>`).join("")}</section>`;
-}
-
-function renderPrices() {
-  return `${pageHero("Metals Price Board", "Indicative market prices for recyclable metals, ready to connect to a live metals pricing API.")}
-    <section class="page">
-      <div class="section-head">
-        <div><span class="eyebrow">API powered</span><h2>Current reference prices</h2></div>
-        <p>These are market references, not final scrap settlement prices. Prices are cached for 8 hours to stay under roughly 100 updates per month per browser.</p>
-      </div>
-      <div class="price-toolbar">
-        <div>
-          <strong data-price-source>Loading API</strong>
-          <span data-price-updated>Fetching latest prices</span>
-        </div>
-        <button class="btn primary" type="button" data-refresh-prices>Check Cache</button>
-      </div>
-      <div class="price-alert" data-price-alert hidden></div>
-      <div class="price-table-wrap">
-        <table class="price-table">
-          <thead>
-            <tr>
-              <th>Metal</th>
-              <th>Symbol</th>
-              <th>Reference price</th>
-              <th>24h move</th>
-              <th>Unit</th>
-            </tr>
-          </thead>
-          <tbody data-price-table>
-            <tr><td colspan="5">Loading metal prices...</td></tr>
-          </tbody>
-        </table>
-      </div>
-      <div class="grid three" style="margin-top:24px">
-        <article class="card"><h3>Configurable endpoint</h3><p>Set <code>window.IR_METALS_PRICE_API_URL</code> before <code>app.js</code> to connect any JSON endpoint.</p></article>
-        <article class="card"><h3>Supported payloads</h3><p>The parser accepts arrays, <code>{ prices: [] }</code>, <code>{ metals: [] }</code>, or simple <code>{ rates: {} }</code> objects.</p></article>
-        <article class="card"><h3>Update limit</h3><p>The frontend cache refreshes after 8 hours, which equals about 90 live updates per month per browser.</p></article>
-      </div>
-    </section>`;
-}
-
-function renderCareers() {
-  return `${pageHero("Careers", "Join a practical, safety-focused team moving essential materials back into productive use.")}
-    <section class="page split">
-      <div>
-        <span class="eyebrow">Open positions</span>
-        <h2>Join our team</h2>
-        <p>We are always looking for motivated professionals who share our commitment to safety, quality, and customer service. Whether your experience is in operations, logistics, administration, or management, we'd be happy to hear from you.</p>
-        <h3>Current opportunities</h3>
-        <ul class="check-list">
-          <li>Yard Operations Coordinator</li>
-          <li>Commercial Account Manager</li>
-          <li>Truck Driver</li>
-          <li>Safety & Compliance Assistant</li>
-        </ul>
-        <h3>Benefits</h3>
-        <p>Stable work, practical training, safety equipment, growth paths, and a team that values reliability.</p>
-      </div>
-      ${applicationForm()}
-    </section>`;
-}
-
-function applicationForm() {
-  return `<form class="card form">
-    <label class="field"><span>Name</span><input type="text" name="name" autocomplete="name"></label>
-    <label class="field"><span>Email</span><input type="email" name="email" autocomplete="email"></label>
-    <label class="field"><span>Position</span><select name="position"><option>Yard Operations Coordinator</option><option>Commercial Account Manager</option><option>Truck Driver</option><option>Safety & Compliance Assistant</option></select></label>
-    <label class="field"><span>Message</span><textarea name="message"></textarea></label>
-    <button class="btn primary" type="submit">Submit Application</button>
-  </form>`;
-}
 
 function contactForm() {
   return `<form class="card form">
@@ -392,7 +318,6 @@ const routes = {
   certifications: renderCertifications,
   news: renderNews,
   prices: renderPrices,
-  careers: renderCareers,
   contact: renderContact
 };
 
@@ -406,78 +331,11 @@ function formatPrice(value) {
   }).format(number);
 }
 
-function formatUpdatedAt(value) {
-  if (!value || value === "Demo data" || value === "Live API") return value || "Unavailable";
-  const date = new Date(value);
-  if (Number.isNaN(date.getTime())) return value;
-  return date.toLocaleString("en-US", {
-    month: "short",
-    day: "numeric",
-    year: "numeric",
-    hour: "2-digit",
-    minute: "2-digit"
-  });
-}
-
-function renderPriceRows(prices) {
-  return prices.map(item => {
-    const change = Number(item.change || 0);
-    const changeClass = change >= 0 ? "up" : "down";
-    const changePrefix = change > 0 ? "+" : "";
-    return `
-      <tr>
-        <td><strong>${item.name || item.symbol}</strong></td>
-        <td>${item.symbol || "-"}</td>
-        <td>${formatPrice(item.price)}</td>
-        <td><span class="price-change ${changeClass}">${changePrefix}${change.toFixed(2)}%</span></td>
-        <td>${item.unit || "USD / metric ton"}</td>
-      </tr>`;
+function renderPriceRows() {
+  return Object.values(METALPRICE_API_SYMBOLS).map(metal => {
+    const [price, unit, label, url] = referencePrices[metal.symbol];
+    return `<tr><td><strong>${metal.name}</strong></td><td>${metal.symbol}</td><td>${formatPrice(price)}<br><small><a href="${url}">${label}</a></small></td><td>-</td><td>${unit}</td></tr>`;
   }).join("");
-}
-
-function renderPriceCards(prices) {
-  return prices.slice(0, 4).map(item => {
-    const change = Number(item.change || 0);
-    const changeClass = change >= 0 ? "up" : "down";
-    const changePrefix = change > 0 ? "+" : "";
-    return `
-      <article class="price-card">
-        <span>${item.symbol || "MTL"}</span>
-        <strong>${formatPrice(item.price)}</strong>
-        <small>${item.name || "Metal"} <b class="${changeClass}">${changePrefix}${change.toFixed(2)}%</b></small>
-      </article>`;
-  }).join("");
-}
-
-async function hydratePrices() {
-  const table = document.querySelector("[data-price-table]");
-  const preview = document.querySelector("[data-price-preview]");
-  const source = document.querySelector("[data-price-source]");
-  const updated = document.querySelector("[data-price-updated]");
-  const alert = document.querySelector("[data-price-alert]");
-
-  if (!table && !preview) return;
-
-  try {
-    const data = await fetchMetalPrices();
-    if (table) table.innerHTML = renderPriceRows(data.prices);
-    if (preview) preview.innerHTML = renderPriceCards(data.prices);
-    if (source) source.textContent = data.source === "demo" ? "Demo price feed" : data.source === "cached-live" ? "Cached live feed" : "Live price feed";
-    if (updated) updated.textContent = `${data.source === "cached-live" ? "Cached from" : "Updated"} ${formatUpdatedAt(data.updatedAt)}`;
-    if (alert) {
-      alert.hidden = data.source !== "demo";
-      alert.textContent = "Demo prices are shown because no live API endpoint is configured yet.";
-    }
-  } catch (error) {
-    if (table) table.innerHTML = renderPriceRows(IR_METALS_DEMO_PRICES);
-    if (preview) preview.innerHTML = renderPriceCards(IR_METALS_DEMO_PRICES);
-    if (source) source.textContent = "Demo fallback feed";
-    if (updated) updated.textContent = "Live API unavailable";
-    if (alert) {
-      alert.hidden = false;
-      alert.textContent = `${error.message}. Showing demo reference prices.`;
-    }
-  }
 }
 
 function render() {
@@ -494,7 +352,6 @@ function render() {
   document.querySelector(".nav-toggle").setAttribute("aria-expanded", "false");
   app.focus({ preventScroll: true });
   window.scrollTo({ top: 0, behavior: "instant" });
-  hydratePrices();
 }
 
 document.querySelector(".nav-toggle").addEventListener("click", event => {
@@ -512,11 +369,6 @@ document.addEventListener("submit", event => {
   }
 });
 
-document.addEventListener("click", event => {
-  if (event.target.closest("[data-refresh-prices]")) {
-    hydratePrices();
-  }
-});
 
 window.addEventListener("hashchange", render);
 render();
