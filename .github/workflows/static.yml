@@ -2,6 +2,8 @@
 name: Deploy static content to Pages
 
 on:
+  schedule:
+    - cron: '17 6 * * 1'
   # Runs on pushes targeting the default branch
   push:
     branches: ["main"]
@@ -11,7 +13,7 @@ on:
 
 # Sets permissions of the GITHUB_TOKEN to allow deployment to GitHub Pages
 permissions:
-  contents: read
+  contents: write
   pages: write
   id-token: write
 
@@ -31,6 +33,17 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+      - name: Refresh shared prices and news
+        if: github.event_name != 'push' || contains(github.event.head_commit.message, '[refresh-data]')
+        run: |
+          python -m pip install beautifulsoup4==4.13.4
+          python tools/weekly.py
+          node --check weekly.js
+          git add weekly.js
+          if ! git diff --cached --quiet; then
+            git -c user.name=github-actions[bot] -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -m "Refresh weekly market data and news"
+            git push origin HEAD:main
+          fi
       - name: Setup Pages
         uses: actions/configure-pages@v5
       - name: Upload artifact

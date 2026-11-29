@@ -126,7 +126,7 @@ img {
   min-height: calc(100vh - 74px);
   display: grid;
   align-items: end;
-  background-image: linear-gradient(90deg, rgba(18, 27, 34, 0.88), rgba(18, 27, 34, 0.58) 48%, rgba(18, 27, 34, 0.12)), url("assets/hero-metal-yard.png");
+  background-image: linear-gradient(90deg, rgba(18, 27, 34, 0.88), rgba(18, 27, 34, 0.58) 48%, rgba(18, 27, 34, 0.12)), url("assets/yard-original.png");
   background-size: cover;
   background-position: center;
   color: var(--white);

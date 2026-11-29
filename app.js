@@ -1,7 +1,7 @@
 const assets = {
-  hero: "assets/hero-metal-yard.png",
+  hero: "assets/yard-original.png",
   facility: "assets/facility-overview.png",
-  copper: "assets/material-copper.png",
+  copper: "assets/copper-original.png",
   aluminum: "assets/material-aluminum.png",
 };
 
@@ -64,7 +64,9 @@ const materials = [
 const industries = ["Manufacturing", "Construction", "Telecommunications", "Automotive", "Energy", "Infrastructure"];
 
 function newsCards(limit) {
-  return window.irNews.slice(0, limit).map(({date,title,url,source}) => {
+  const articles = [...(window.irWeekly?.news || []), ...window.irNews];
+  const unique = Array.from(new Map(articles.map(item => [item.url, item])).values());
+  return unique.sort((a,b) => b.date.localeCompare(a.date)).slice(0, limit).map(({date,title,url,source}) => {
     const link = document.createElement("a");
     link.className = "arrow-link";
     link.textContent = title;
@@ -178,7 +180,7 @@ function renderHome() {
       <div class="grid three">${newsCards(3)}</div>
     </section>
     <section class="section">
-      <div class="section-head"><h2>Materials and facility gallery</h2></div>
+      <div class="section-head"><h2>Materials and facility gallery</h2><p>Original illustrations of recycling materials and operations, not photographs of our facility.</p></div>
       <div class="grid four">${[
         [assets.copper, "Copper", "#materials/copper"],
         [assets.aluminum, "Aluminum", "#materials/aluminum"],
@@ -349,7 +351,7 @@ function formatPrice(value) {
 
 function renderPriceRows() {
   return Object.values(METALPRICE_API_SYMBOLS).map(metal => {
-    const [price, unit, label, url] = referencePrices[metal.symbol];
+    const [price, unit, label, url] = window.irWeekly?.prices?.[metal.symbol]?.row || referencePrices[metal.symbol];
     return `<tr><td><strong>${metal.name}</strong></td><td>${metal.symbol}</td><td>${formatPrice(price)}<br><small><a href="${url}">${label}</a></small></td><td>-</td><td>${unit}</td></tr>`;
   }).join("");
 }
