@@ -48,6 +48,19 @@ function mountWatchlists(root) {
 }
 
 function renderHome() {
+  const photos = (window.galleryUploads || []).map(filename => {
+    const figure = document.createElement("figure");
+    figure.className = "card";
+    const img = document.createElement("img");
+    img.src = "gallery/" + encodeURIComponent(filename);
+    img.className = "card-image";
+    img.loading = "lazy";
+    img.alt = "";
+    const caption = document.createElement("figcaption");
+    caption.textContent = filename.replace(/\.[^.]+$/, "").replace(/[-_]+/g, " ");
+    figure.append(img, caption);
+    return figure.outerHTML;
+  }).join("");
   return `
     <section class="hero">
       <div class="hero-inner">
@@ -71,6 +84,7 @@ function renderHome() {
     <section class="band"><div class="section"><h2>Materials handled</h2><p>Nickel and cobalt superalloys, PWA and high-temperature alloys, high-grade stainless steel, tungsten alloys, high-speed steels and titanium.</p><a class="arrow-link" href="#materials">View alloy grades</a></div></section>
     ${pricesPreview()}
     <section class="section"><h2>News &amp; insights</h2><div class="grid three">${newsCards(3)}</div></section>
+    ${photos ? `<section class="section"><h2>Photo gallery</h2><div class="grid four">${photos}</div></section>` : ""}
     <section class="section">
       <div class="section-head"><h2>Materials and facility gallery</h2><p>Original illustrations of recycling materials and operations, not photographs of our facility.</p></div>
       <div class="grid four">${[
