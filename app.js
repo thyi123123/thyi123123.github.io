@@ -19,21 +19,32 @@ function newsCards(limit) {
   }).join("");
 }
 
+const watchlists = [
+  ["Metal futures", [["Nickel","LME:NI1!"],["Lead","LME:PB1!"],["Copper","COMEX:HG1!"],["Zinc","LME:ZS1!"],["Aluminium","LME:AH1!"],["Molybdenum oxide","COMEX:MOX1!"],["Cobalt metal","COMEX:COB1!"]]],
+  ["Currencies", [["USD/ILS","FX_IDC:USDILS"],["GBP/ILS","FX_IDC:GBPILS"],["GBP/USD","FX_IDC:GBPUSD"],["EUR/USD","FX_IDC:EURUSD"]]]
+];
+
 function pricesPreview() {
-  return `
-    <section class="band">
-      <div class="section">
-        <div class="section-head">
-          <div><span class="eyebrow">Market pricing</span><h2>Metal reference prices</h2></div>
-        <p>Track indicative market values for common recyclable metals. Sources and price dates are listed below.</p>
-        </div>
-        <div class="price-table-wrap"><table class="price-table">
-          <thead><tr><th>Metal</th><th>Symbol</th><th>Reference price</th><th>24h move</th><th>Unit</th></tr></thead>
-          <tbody data-price-table>${renderPriceRows()}</tbody>
-        </table></div>
-        <div class="button-row"><a class="btn primary" href="#prices">View Price Board</a><a class="btn secondary" href="#contact">Request Fixed Quote</a></div>
-      </div>
+  return `<section class="section"><h2>Market watchlist</h2>
+    ${watchlists.map(([title, entries], i) => `<section><h3>${title}</h3>
+      <div class="tradingview-widget-container" data-watchlist="${i}">
+        <div class="tradingview-widget-container__widget"></div>
+        <div class="tradingview-widget-copyright"><a href="https://www.tradingview.com/" rel="noopener" target="_blank">Quotes by TradingView</a></div>
+      </div><details><summary>Instrument links</summary><ul>${entries.map(([name, symbol]) => `<li><a href="https://www.tradingview.com/symbols/${encodeURIComponent(symbol.replace(':','-'))}/">${name}</a></li>`).join("")}</ul></details></section>`).join("")}
+    <h3>Commodity index</h3><a class="arrow-link" href="https://www.bloomberg.com/quote/BCOMIN3T:IND">BCOMIN3T: Bloomberg Industrial Metals Subindex 3 Month Forward Total Return</a>
     </section>`;
+}
+
+function mountWatchlists(root) {
+  root.querySelectorAll("[data-watchlist]").forEach(host => {
+    const [title, entries] = watchlists[Number(host.dataset.watchlist)];
+    const script = document.createElement("script");
+    script.async = true;
+    script.src = "https://s3.tradingview.com/external-embedding/embed-widget-market-quotes.js";
+    script.textContent = JSON.stringify({width:"100%",height:110+entries.length*44,locale:"en",colorTheme:"light",showSymbolLogo:false,
+      symbolsGroups:[{name:title,symbols:entries.map(([displayName,name]) => ({name,displayName}))}]});
+    host.append(script);
+  });
 }
 
 function renderHome() {
@@ -111,11 +122,7 @@ function renderNews() {
 }
 
 function renderPrices() {
-  return pageHero("Metals Price Board", "Market references, not final scrap settlement prices.") +
-    '<section class="page metals-board"><div class="price-table-wrap"><table class="price-table"><thead><tr><th>Metal</th><th>Symbol</th><th>Reference price</th><th>24h move</th><th>Unit</th></tr></thead><tbody>' +
-    renderPriceRows() + `</tbody></table></div><aside class="metal-signals"><h2>Metals technical summary</h2>
-      <iframe title="Investing.com technical signals for five metals" width="425" height="253" loading="lazy" src="https://ssltools.investing.com/technical_summary.php?pairs=8830,8831,8836,8883,8910&amp;curr-name-color=%230059B0&amp;fields=5m,1h,1d&amp;force_lang=1"></iframe>
-      <small>This Technical Analysis is powered by <a href="https://www.investing.com/" target="_blank" rel="nofollow noopener">Investing.com</a></small></aside></section>`;
+  return pageHero("Metals and currencies", "Exchange-traded metal futures, foreign exchange rates and the Bloomberg industrial metals benchmark.") + pricesPreview();
 }
 
 function contactForm() {
@@ -160,22 +167,6 @@ const routes = {
   contact: renderContact
 };
 
-function formatPrice(value) {
-  const number = Number(value);
-  if (!Number.isFinite(number)) return "Request quote";
-  return new Intl.NumberFormat("en-US", {
-    style: "currency",
-    currency: "USD",
-    maximumFractionDigits: number >= 100 ? 0 : 2
-  }).format(number);
-}
-
-function renderPriceRows() {
-  return Object.values(METALPRICE_API_SYMBOLS).map(metal => {
-    const [price, unit, label, url] = window.irWeekly?.prices?.[metal.symbol]?.row || referencePrices[metal.symbol];
-    return `<tr><td><strong>${metal.name}</strong></td><td>${metal.symbol}</td><td>${formatPrice(price)}<br><small><a href="${url}">${label}</a></small></td><td>-</td><td>${unit}</td></tr>`;
-  }).join("");
-}
 
 function render() {
   const hash = location.hash.replace(/^#\/?/, "") || "home";
@@ -183,6 +174,7 @@ function render() {
   const app = document.getElementById("app");
   const renderer = routes[route] || routes.home;
   app.innerHTML = renderer(slug);
+  mountWatchlists(app);
   document.querySelectorAll(".site-nav a").forEach(link => {
     const target = link.getAttribute("href").replace("#", "");
     link.classList.toggle("active", target === route || (route === "home" && target === "home"));

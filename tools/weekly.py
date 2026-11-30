@@ -77,9 +77,8 @@ def news():
     state["news"] = sorted(items.values(), key=lambda n: n["date"], reverse=True)[:12]
 
 
-jobs = [(precious, (s,)) for s in ("XAU", "XAG", "XPT", "XPD")]
-jobs += [(monthly, (s, code)) for s, code in dict(XCU="PCOPPUSDM", ALU="PALUMUSDM", NI="PNICKUSDM", PB="PLEADUSDM", ZNC="PZINCUSDM", IRON="PIORECRUSDM").items()]
-jobs += [(yard, ()), (news, ())]
+jobs = [(news, ())]
+state.pop("prices", None)
 errors = 0
 for func, args in jobs:
     try:
