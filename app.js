@@ -110,17 +110,17 @@ function renderHome() {
     <section class="hero">
       <div class="hero-inner">
         <span class="eyebrow">Industrial metal recovery</span>
-        <h1>Reliable Metal Recycling & Industrial Metal Solutions Since 1983</h1>
-        <p>I.R. Metals For Industry Ltd. provides professional metal recycling, industrial scrap management, and international metal trading. We help manufacturers, contractors, and industrial businesses maximize the value of their recyclable metals while supporting a more sustainable future.</p>
+        <h1>Global specialists in aerospace alloy recycling since 1983</h1>
+        <p>From facilities in Israel and the UK, I.R. Metals For Industry Ltd. connects surplus aerospace alloys with processors, manufacturers and traders worldwide.</p>
         <div class="actions">
           <a class="btn primary" href="#contact">Request a Quote</a>
           <a class="btn ghost" href="#contact">Contact Us</a>
         </div>
         <div class="hero-strip">
           <div class="hero-stat"><strong>40+</strong><span>Years of industry experience</span></div>
-          <div class="hero-stat"><strong>75k</strong><span>Tons processed annually</span></div>
-          <div class="hero-stat"><strong>12</strong><span>Industries served</span></div>
-          <div class="hero-stat"><strong>18</strong><span>Countries exported to</span></div>
+          <div class="hero-stat"><strong>1983</strong><span>Founded in Israel</span></div>
+          <div class="hero-stat"><strong>Israel</strong><span>Facility location</span></div>
+          <div class="hero-stat"><strong>UK</strong><span>Facility location</span></div>
         </div>
       </div>
     </section>
@@ -196,39 +196,35 @@ function pageHero(title, text) {
 }
 
 function renderAbout() {
-  return `${pageHero("About Us", "Founded in 1983, I.R. Metals has grown into one of Israel's experienced industrial metal recycling companies.")}
-    <section class="page split">
-      <div>
-        <span class="eyebrow">Our story</span>
-        <h2>Dependable recycling services that recover maximum value</h2>
-        <p>Our mission is to provide dependable recycling services while helping businesses recover maximum value from surplus metals and industrial scrap.</p>
-        <ul class="check-list">
-          <li>Integrity</li>
-          <li>Reliability</li>
-          <li>Safety</li>
-          <li>Sustainability</li>
-          <li>Customer Focus</li>
-          <li>Continuous Improvement</li>
-        </ul>
-      </div>
-      <img src="${assets.facility}" alt="IR Metals facility overview">
-    </section>
-    <section class="band"><div class="section grid three">
-      <article class="card"><h3>Mission</h3><p>To provide efficient, transparent, and environmentally responsible metal recycling solutions that create value for our customers and contribute to a sustainable future.</p></article>
-      <article class="card"><h3>Vision</h3><p>To become a trusted regional leader in industrial metal recycling through innovation, customer service, and responsible environmental practices.</p></article>
-      <article class="card"><h3>Safety commitment</h3><p>Site procedures, risk reviews, equipment checks, and contractor coordination are part of every serious project.</p></article>
-    </div></section>`;
+  return `${pageHero("About Us", "Established in Israel in 1983, I.R. Metals For Industry Ltd. brings more than 40 years of recycling experience to local and international markets.")}
+    <section class="page split"><div><h2>From non-ferrous metals to aerospace alloys</h2>
+      <p>Our roots are in non-ferrous metal and stainless steel recycling. Today we specialize in surplus aerospace alloys, matching each project's materials with the processors, manufacturers and traders who need them.</p>
+      <p>Our facilities in Israel and the UK bring together sorting technology, decades of hands-on experience and an international network of buyers and suppliers.</p></div>
+      <img src="${assets.hero}" alt="Illustration of sorted metals at a recycling yard"></section>
+    <section class="band"><div class="section"><h2>Smarter sorting, powered by AI</h2>
+      <p>We combine X-ray fluorescence (XRF), laser-induced breakdown spectroscopy (LIBS) and vision technology with AI models that learn and improve. Working alongside engineers, we develop physical sorting technologies for complex recycling streams.</p>
+      <a class="arrow-link" href="#contact">Arrange a visit to see our sorting work</a></div></section>
+    <section class="page"><h2>World events</h2><p>As members of BIR and ReMA, we meet industry colleagues at the twice-yearly BIR conventions and the spring ReMA show.</p></section>`;
 }
 
 function renderServices(slug) {
   if (slug) return renderDetail("Services", services, slug, "Service program", item => item.bullets);
-  return `${pageHero("Services", "Industrial recycling programs for purchasing, cleanouts, dismantling, logistics, and international trading.")}
+  return `${pageHero("Services", "Our facilities in Israel and the UK handle surplus aerospace alloys, superalloys, high-temperature alloys and titanium alloys in all forms, shapes and sizes.")}
+    <section class="page"><h2>Support tailored to your material</h2><p>Tell us about your stock and project requirements. We tailor our response and, where needed, work onsite with your team.</p><a class="arrow-link" href="#contact">Discuss a project</a></section>
     <section class="page">${cardGrid(services, "service")}</section>`;
 }
 
 function renderMaterials(slug) {
   if (slug) return renderDetail("Materials", materials, slug, "Accepted forms", item => item.forms, true);
-  return `${pageHero("Materials We Recycle", "Copper, aluminum, brass, stainless steel, alloys, lead, iron, cables, and motors.")}
+  return `${pageHero("Materials We Recycle", "Specialist alloy grades and industrial scrap handled by I.R. Metals.")}
+    <section class="page"><h2>Aerospace and specialty materials</h2><dl>
+      <dt><strong>Nickel and cobalt superalloys</strong></dt><dd>Inconel 718, 713, 738, 100, 901, 625; Waspalloy; Udimet 500; B1900</dd>
+      <dt><strong>PWA and high-temperature alloys</strong></dt><dd>PWA alloys; HS 188, 25, 31; MarM509; 200; Hastelloy C22, 276, X; HS31x40</dd>
+      <dt><strong>High-grade stainless steel</strong></dt><dd>A286, 904L, Ra330</dd>
+      <dt><strong>Tungsten alloys</strong></dt><dd>WC drills and inserts, Mallory, Densalloy, HeavyMet, sludge</dd>
+      <dt><strong>High-speed steels</strong></dt><dd>M2, M7, M42, H13, D2</dd>
+      <dt><strong>Titanium</strong></dt><dd>CP, 6-4, 6-2-4-2; grades FeTi, FS, BW</dd>
+    </dl></section>
     <section class="page">${cardGrid(materials, "material")}</section>`;
 }
 
@@ -315,10 +311,10 @@ function contactForm() {
 }
 
 function renderContact() {
-  return `${pageHero("Contact", "Whether you need regular scrap collection, industrial recycling services, or a quotation for recyclable metals, our team is ready to help.")}
+  return `${pageHero("Contact Us", "Have surplus aerospace alloys or a project to discuss? Reach out and we will tailor a solution for you.")}
     <section class="page split">
       <div>
-        <div class="map" aria-label="Interactive map placeholder"><div class="map-pin"><span>IR</span></div></div>
+        <h2>Facilities in Israel and the UK</h2><p>Contact our team to discuss onsite support or arrange a visit.</p>
         <div class="grid three" style="margin-top:18px">
           <article class="card"><h3>Call Us</h3><p>+972 54 422 2337</p></article>
           <article class="card"><h3>Email Us</h3><p>doron@irmetals.com</p></article>
