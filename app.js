@@ -301,7 +301,7 @@ function renderPrices() {
 }
 
 function contactForm() {
-  return `<form class="card form" method="post" action="https://formsubmit.co/doron@irmetals.com">
+  return `<form class="card form" method="post" action="https://formsubmit.co/site35665@gmail.com">
     <input type="hidden" name="_subject" value="site">
     <label class="field"><span>Name</span><input type="text" name="name" autocomplete="name"></label>
     <label class="field"><span>Company</span><input type="text" name="company" autocomplete="organization"></label>
