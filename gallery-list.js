@@ -1,1 +1,1 @@
-window.galleryUploads = ["Circular-vane-assembly.jpeg","Sorted-metal-offcuts.jpeg","Stacked-ring-assemblies.jpeg","Turbine-blades-in-a-drum.jpeg"];
+window.galleryUploads = ["Crated-vane-sections.jpeg","Circular-vane-assembly.jpeg","Stacked-ring-assemblies.jpeg","Turbine-blades-in-a-drum.jpeg","Recovered-cutting-tools.jpeg","Sorted-metal-offcuts.jpeg","Fine-metal-turnings.jpeg","Curled-machining-chips.jpeg","Bulk-machining-turnings.jpeg"];

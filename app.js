@@ -77,6 +77,7 @@ function renderHome() {
           <div class="hero-stat"><strong>Israel</strong><span>Facility location</span></div>
           <div class="hero-stat"><strong>UK</strong><span>Facility location</span></div>
         </div>
+        ${photos ? '<div class="slide-controls"><button type="button" data-prev aria-label="Previous photo" title="Previous photo">&#8592;</button><span data-slide-label aria-live="polite"></span><button type="button" data-next aria-label="Next photo" title="Next photo">&#8594;</button></div>' : ''}
       </div>
     </section>
     <section class="section"><h2>Our services</h2><p>With physical facilities in Israel and the UK, we offer a home for all surplus aerospace alloys, superalloys, high-temperature alloys and titanium alloys, in all forms, shapes and sizes.</p>
@@ -160,6 +161,7 @@ function renderContact() {
 }
 
 const routes = {
+  admin: renderBackOffice,
   home: renderHome,
   about: renderAbout,
   services: renderServices,
@@ -180,6 +182,19 @@ function render() {
   const renderer = routes[route] || routes.home;
   app.innerHTML = renderer(slug);
   mountWatchlists(app);
+  const hero = app.querySelector(".hero");
+  const files = window.galleryUploads || [];
+  if (hero && files.length) {
+    let index = 0;
+    const show = step => {
+      index = (index + step + files.length) % files.length;
+      hero.style.setProperty("--hero-photo", 'url("gallery/' + encodeURIComponent(files[index]) + '")');
+      hero.querySelector("[data-slide-label]").textContent = (index + 1) + " / " + files.length + " | " + files[index].replace(/\.[^.]+$/, "").replace(/[-_]/g, " ");
+    };
+    hero.querySelector("[data-prev]").onclick = () => show(-1);
+    hero.querySelector("[data-next]").onclick = () => show(1);
+    show(0);
+  }
   document.querySelectorAll(".site-nav a").forEach(link => {
     const target = link.getAttribute("href").replace("#", "");
     link.classList.toggle("active", target === route || (route === "home" && target === "home"));
@@ -199,4 +214,25 @@ document.querySelector(".nav-toggle").addEventListener("click", event => {
 
 
 window.addEventListener("hashchange", render);
+function renderBackOffice() {
+  const repo = "https://github.com/thyi123123/thyi123123.github.io";
+  const list = document.createElement("ol");
+  for (const filename of window.galleryUploads || []) {
+    const item = document.createElement("li");
+    const link = document.createElement("a");
+    link.href = repo + "/blob/main/gallery/" + encodeURIComponent(filename);
+    const thumb = document.createElement("img");
+    thumb.src = "gallery/" + encodeURIComponent(filename);
+    thumb.width = 72;
+    thumb.height = 48;
+    thumb.alt = "";
+    link.append(thumb, filename.replace(/\.[^.]+$/, "").replace(/[-_]/g, " "));
+    item.append(link);
+    list.append(item);
+  }
+  return pageHero("Back office", "Gallery management") + `<section class="page gallery-admin"><div class="actions">
+    <a class="btn primary" href="${repo}/upload/main/gallery">Upload photos</a>
+    <a class="btn secondary" href="${repo}/edit/main/gallery/order.json">Edit slideshow order</a></div>
+    <p>Changes are published through GitHub and require repository write access.</p><h2>Published order</h2>${list.outerHTML}</section>`;
+}
 render();
