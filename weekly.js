@@ -60,43 +60,5 @@ window.irWeekly = {
       "title": "worldsteel Short Range Outlook October 2026",
       "url": "https://worldsteel.org/media/press-releases/2026/worldsteel-short-range-outlook-october-2026/"
     }
-  ],
-  "prices": {
-    "XAG": {
-      "date": "2026-11-29",
-      "row": [
-        43.702,
-        "USD / troy ounce",
-        "Gold API, 2026-11-29",
-        "https://api.gold-api.com/price/XAG"
-      ]
-    },
-    "XAU": {
-      "date": "2026-11-29",
-      "row": [
-        3668.5,
-        "USD / troy ounce",
-        "Gold API, 2026-11-29",
-        "https://api.gold-api.com/price/XAU"
-      ]
-    },
-    "XPD": {
-      "date": "2026-11-29",
-      "row": [
-        891.0,
-        "USD / troy ounce",
-        "Gold API, 2026-11-29",
-        "https://api.gold-api.com/price/XPD"
-      ]
-    },
-    "XPT": {
-      "date": "2026-11-29",
-      "row": [
-        1316.199951,
-        "USD / troy ounce",
-        "Gold API, 2026-11-29",
-        "https://api.gold-api.com/price/XPT"
-      ]
-    }
-  }
+  ]
 };
