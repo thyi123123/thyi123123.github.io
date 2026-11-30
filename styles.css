@@ -779,3 +779,7 @@ textarea {
     width: 100%;
   }
 }
+.metals-board { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,425px); align-items: start; gap: 24px; }
+.metal-signals iframe { display: block; max-width: 100%; border: 0; }
+.metal-signals h2 { font-size: 1.35rem; }
+@media (max-width: 1020px) { .metals-board { grid-template-columns: minmax(0,1fr); } }

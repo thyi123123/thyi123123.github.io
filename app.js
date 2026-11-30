@@ -294,19 +294,22 @@ function renderNews() {
 
 function renderPrices() {
   return pageHero("Metals Price Board", "Market references, not final scrap settlement prices.") +
-    '<section class="page"><div class="price-table-wrap"><table class="price-table"><thead><tr><th>Metal</th><th>Symbol</th><th>Reference price</th><th>24h move</th><th>Unit</th></tr></thead><tbody>' +
-    renderPriceRows() + '</tbody></table></div></section>';
+    '<section class="page metals-board"><div class="price-table-wrap"><table class="price-table"><thead><tr><th>Metal</th><th>Symbol</th><th>Reference price</th><th>24h move</th><th>Unit</th></tr></thead><tbody>' +
+    renderPriceRows() + `</tbody></table></div><aside class="metal-signals"><h2>Metals technical summary</h2>
+      <iframe title="Investing.com technical signals for five metals" width="425" height="253" loading="lazy" src="https://ssltools.investing.com/technical_summary.php?pairs=8830,8831,8836,8883,8910&amp;curr-name-color=%230059B0&amp;fields=5m,1h,1d&amp;force_lang=1"></iframe>
+      <small>This Technical Analysis is powered by <a href="https://www.investing.com/" target="_blank" rel="nofollow noopener">Investing.com</a></small></aside></section>`;
 }
 
 function contactForm() {
-  return `<form class="card form">
+  return `<form class="card form" method="post" action="https://formsubmit.co/doron@irmetals.com">
+    <input type="hidden" name="_subject" value="site">
     <label class="field"><span>Name</span><input type="text" name="name" autocomplete="name"></label>
     <label class="field"><span>Company</span><input type="text" name="company" autocomplete="organization"></label>
-    <label class="field"><span>Email</span><input type="email" name="email" autocomplete="email"></label>
+    <label class="field"><span>Email</span><input type="email" name="email" required autocomplete="email"></label>
     <label class="field"><span>Phone</span><input type="tel" name="phone" autocomplete="tel"></label>
     <label class="field"><span>Material Type</span><input type="text" name="material"></label>
     <label class="field"><span>Estimated Quantity</span><input type="text" name="quantity"></label>
-    <label class="field"><span>Message</span><textarea name="message"></textarea></label>
+    <label class="field"><span>Message</span><textarea name="message" required></textarea></label>
     <button class="btn primary" type="submit">Send Inquiry</button>
   </form>`;
 }
@@ -378,14 +381,6 @@ document.querySelector(".nav-toggle").addEventListener("click", event => {
   event.currentTarget.setAttribute("aria-expanded", String(open));
 });
 
-document.addEventListener("submit", event => {
-  event.preventDefault();
-  const button = event.target.querySelector("button[type='submit']");
-  if (button) {
-    button.textContent = "Sent";
-    button.disabled = true;
-  }
-});
 
 
 window.addEventListener("hashchange", render);
