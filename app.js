@@ -236,9 +236,11 @@ document.querySelector(".nav-toggle").addEventListener("click", event => {
 
 
 window.addEventListener("hashchange", render);
-function renderBackOffice() {
+function renderBackOffice(view) {
   const repo = "https://github.com/thyi123123/thyi123123.github.io";
+  const grid = view === "grid";
   const list = document.createElement("ol");
+  list.className = grid ? "library-grid" : "library-list";
   for (const filename of window.galleryUploads || []) {
     const item = document.createElement("li");
     const link = document.createElement("a");
@@ -252,9 +254,12 @@ function renderBackOffice() {
     item.append(link);
     list.append(item);
   }
-  return pageHero("Back office", "Gallery management") + `<section class="page gallery-admin"><div class="actions">
+  return `<section class="page gallery-admin"><header><small>Back office</small><h1>Photo library</h1></header><div class="actions">
     <a class="btn primary" href="${repo}/upload/main/gallery">Upload photos</a>
     <a class="btn secondary" href="${repo}/edit/main/gallery/order.json">Edit slideshow order</a></div>
-    <p>Changes are published through GitHub and require repository write access.</p><h2>Published order</h2>${list.outerHTML}</section>`;
+    <p>Changes are published through GitHub and require repository write access.</p>
+    <div class="library-bar"><h2>Published order <small>(${list.children.length})</small></h2>
+    <nav aria-label="Photo library view"><a href="#admin/list" aria-current="${grid ? "false" : "page"}">List</a><a href="#admin/grid" aria-current="${grid ? "page" : "false"}">Grid</a></nav></div>
+    ${list.children.length ? list.outerHTML : "<p>No photos published yet.</p>"}</section>`;
 }
 render();
