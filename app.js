@@ -85,15 +85,6 @@ function renderHome() {
     ${pricesPreview()}
     <section class="section"><h2>News &amp; insights</h2><div class="grid three">${newsCards(3)}</div></section>
     ${photos ? `<section class="section"><h2>Photo gallery</h2><div class="grid four">${photos}</div></section>` : ""}
-    <section class="section">
-      <div class="section-head"><h2>Materials and facility gallery</h2><p>Original illustrations of recycling materials and operations, not photographs of our facility.</p></div>
-      <div class="grid four">${[
-        [assets.copper, "Copper", "#materials"],
-        [assets.aluminum, "Aluminum", "#materials"],
-        [assets.hero, "Metal yard", "#materials"],
-        [assets.facility, "Facility overview", "#about"]
-      ].map(([src, caption, href]) => `<a class="card" href="${href}"><img class="card-image" loading="lazy" src="${src}" alt=""><h3>${caption}</h3></a>`).join("")}</div>
-    </section>
   `;
 }
 
