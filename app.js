@@ -47,6 +47,61 @@ function mountWatchlists(root) {
   });
 }
 
+const companySections = [
+  {
+    "title": "About Us",
+    "body": [
+      "When your surplus aerospace alloys need the right home, you need a partner who understands their value. Established in Israel in 1983, I.R. Metals For Industry Ltd. brings more than 40 years of expertise to the metals recycling industry, serving local and international markets.",
+      "With a rich history in non-ferrous and stainless steel recycling, we now focus on the ever-growing and continuously evolving aerospace alloys market.",
+      "Our global footprint lets us deliver customized solutions for processors, manufacturers and traders worldwide, matching the niche supply and demand that define this sector.",
+      "By combining state-of-the-art technologies, decades of experience and a vast network of contacts, we rise to the demands of every project we handle."
+    ]
+  },
+  {
+    "title": "Our Services",
+    "body": [
+      "With physical facilities in Israel and the UK, we offer a home for all surplus aerospace alloys, superalloys, high-temperature alloys and titanium alloys, in all forms, shapes and sizes.",
+      "Simply reach out with your requirements and we will tailor a unique response, delivering a friendly and professional solution. Where needed, our teams work onsite to keep the process as smooth as possible."
+    ]
+  },
+  {
+    "title": "Materials Handled",
+    "body": [
+      "Nickel and cobalt superalloys: Inconel 718, 713, 738, 100, 901, 625; Waspalloy; Udimet 500; B1900",
+      "PWA and high-temperature alloys: PWA alloys; HS 188, 25, 31; MarM509; 200; Hastelloy C22, 276, X; HS31x40",
+      "High-grade stainless steel: A286, 904L, Ra330",
+      "Tungsten alloys: WC drills and inserts, Mallory, Densalloy, HeavyMet, sludge",
+      "High-speed steels: M2, M7, M42, H13, D2",
+      "Titanium: CP, 6-4, 6-2-4-2; grades FeTi, FS, BW"
+    ]
+  },
+  {
+    "title": "Smarter Sorting, Powered by AI",
+    "body": [
+      "The future of metals recycling is being written now, and IR is leading the way. As our industry develops in parallel with the global technology race, we are at the forefront of advanced physical sorting technologies. We combine proven methods such as XRF, LIBS and vision technology with AI models that are constantly learning and improving.",
+      "Working side by side with talented engineers who share our vision, we create unique recycling technologies designed to take the industry into its next era. Join us to see some of these advances first-hand."
+    ]
+  },
+  {
+    "title": "World Events",
+    "body": [
+      "As proud members of both of the recycling industry's primary organizations, we meet our friends and colleagues face to face throughout the year.",
+      "Meet us at the bi-annual BIR conventionsand at the Spring ReMA show."
+    ]
+  },
+  {
+    "title": "Contact Us",
+    "body": [
+      "Have surplus aerospace alloys or a project to discuss? Reach out and we will tailor a solution for you."
+    ]
+  }
+];
+
+function companySection(index) {
+  const {title, body} = companySections[index];
+  return `<section class="section"><h2>${title}</h2>${body.map(line => `<p>${line}</p>`).join("")}</section>`;
+}
+
 function renderHome() {
   const photos = (window.galleryUploads || []).map(filename => {
     const figure = document.createElement("figure");
@@ -64,25 +119,17 @@ function renderHome() {
   return `
     <section class="hero">
       <div class="hero-inner">
-        <span class="eyebrow">Industrial metal recovery</span>
-        <h1>Global specialists in aerospace alloy recycling since 1983</h1>
-        <p>From facilities in Israel and the UK, I.R. Metals For Industry Ltd. connects surplus aerospace alloys with processors, manufacturers and traders worldwide.</p>
+        <span class="eyebrow">I.R. Metals For Industry Ltd.</span>
+        <h1>Global specialists in Aerospace Alloy recycling since 1983</h1>
         <div class="actions">
           <a class="btn primary" href="#contact">Request a Quote</a>
           <a class="btn ghost" href="#contact">Contact Us</a>
         </div>
-        <div class="hero-strip">
-          <div class="hero-stat"><strong>40+</strong><span>Years of industry experience</span></div>
-          <div class="hero-stat"><strong>1983</strong><span>Founded in Israel</span></div>
-          <div class="hero-stat"><strong>Israel</strong><span>Facility location</span></div>
-          <div class="hero-stat"><strong>UK</strong><span>Facility location</span></div>
-        </div>
         ${photos ? '<div class="slide-controls"><button type="button" data-prev aria-label="Previous photo" title="Previous photo">&#8592;</button><span data-slide-label aria-live="polite"></span><button type="button" data-next aria-label="Next photo" title="Next photo">&#8594;</button></div>' : ''}
       </div>
     </section>
-    <section class="section"><h2>Our services</h2><p>With physical facilities in Israel and the UK, we offer a home for all surplus aerospace alloys, superalloys, high-temperature alloys and titanium alloys, in all forms, shapes and sizes.</p>
-      <a class="arrow-link" href="#services">Explore our services</a></section>
-    <section class="band"><div class="section"><h2>Materials handled</h2><p>Nickel and cobalt superalloys, PWA and high-temperature alloys, high-grade stainless steel, tungsten alloys, high-speed steels and titanium.</p><a class="arrow-link" href="#materials">View alloy grades</a></div></section>
+    ${companySections.map((_, index) => companySection(index)).join("")}
+    <div class="section"><a href="#contact">Email: doron@irmetals.com</a><p>Phone: +972 54 422 2337</p></div>
     ${pricesPreview()}
     <section class="section"><h2>News &amp; insights</h2><div class="grid three">${newsCards(3)}</div></section>
     ${photos ? `<section class="section"><h2>Photo gallery</h2><div class="grid four">${photos}</div></section>` : ""}
@@ -93,34 +140,9 @@ function pageHero(title, text) {
   return `<section class="page-hero"><div class="page"><span class="eyebrow">I.R. Metals</span><h1>${title}</h1><p>${text}</p></div></section>`;
 }
 
-function renderAbout() {
-  return `${pageHero("About Us", "Established in Israel in 1983, I.R. Metals For Industry Ltd. brings more than 40 years of recycling experience to local and international markets.")}
-    <section class="page split"><div><h2>From non-ferrous metals to aerospace alloys</h2>
-      <p>Our roots are in non-ferrous metal and stainless steel recycling. Today we specialize in surplus aerospace alloys, matching each project's materials with the processors, manufacturers and traders who need them.</p>
-      <p>Our facilities in Israel and the UK bring together sorting technology, decades of hands-on experience and an international network of buyers and suppliers.</p></div>
-      <img src="${assets.hero}" alt="Illustration of sorted metals at a recycling yard"></section>
-    <section class="band"><div class="section"><h2>Smarter sorting, powered by AI</h2>
-      <p>We combine X-ray fluorescence (XRF), laser-induced breakdown spectroscopy (LIBS) and vision technology with AI models that learn and improve. Working alongside engineers, we develop physical sorting technologies for complex recycling streams.</p>
-      <a class="arrow-link" href="#contact">Arrange a visit to see our sorting work</a></div></section>
-    <section class="page"><h2>World events</h2><p>As members of BIR and ReMA, we meet industry colleagues at the twice-yearly BIR conventions and the spring ReMA show.</p></section>`;
-}
-
-function renderServices(slug) {
-  return `${pageHero("Services", "Our facilities in Israel and the UK handle surplus aerospace alloys, superalloys, high-temperature alloys and titanium alloys in all forms, shapes and sizes.")}
-    <section class="page"><h2>Support tailored to your material</h2><p>Tell us about your stock and project requirements. We tailor our response and, where needed, work onsite with your team.</p><a class="arrow-link" href="#contact">Discuss a project</a></section>`;
-}
-
-function renderMaterials(slug) {
-  return `${pageHero("Materials We Recycle", "Specialist alloy grades and industrial scrap handled by I.R. Metals.")}
-    <section class="page"><h2>Aerospace and specialty materials</h2><dl>
-      <dt><strong>Nickel and cobalt superalloys</strong></dt><dd>Inconel 718, 713, 738, 100, 901, 625; Waspalloy; Udimet 500; B1900</dd>
-      <dt><strong>PWA and high-temperature alloys</strong></dt><dd>PWA alloys; HS 188, 25, 31; MarM509; 200; Hastelloy C22, 276, X; HS31x40</dd>
-      <dt><strong>High-grade stainless steel</strong></dt><dd>A286, 904L, Ra330</dd>
-      <dt><strong>Tungsten alloys</strong></dt><dd>WC drills and inserts, Mallory, Densalloy, HeavyMet, sludge</dd>
-      <dt><strong>High-speed steels</strong></dt><dd>M2, M7, M42, H13, D2</dd>
-      <dt><strong>Titanium</strong></dt><dd>CP, 6-4, 6-2-4-2; grades FeTi, FS, BW</dd>
-    </dl></section>`;
-}
+function renderAbout() { return [0, 3, 4].map(companySection).join(""); }
+function renderServices() { return companySection(1); }
+function renderMaterials() { return companySection(2); }
 
 function renderNews() {
   return pageHero("News & Insights", "Industry news and metal market updates.") +
@@ -149,7 +171,7 @@ function renderContact() {
   return `${pageHero("Contact Us", "Have surplus aerospace alloys or a project to discuss? Reach out and we will tailor a solution for you.")}
     <section class="page split">
       <div>
-        <h2>Facilities in Israel and the UK</h2><p>Contact our team to discuss onsite support or arrange a visit.</p>
+        <h2>Contact Us</h2>
         <div class="grid three" style="margin-top:18px">
           <article class="card"><h3>Call Us</h3><p>+972 54 422 2337</p></article>
           <article class="card"><h3>Email Us</h3><p>doron@irmetals.com</p></article>
