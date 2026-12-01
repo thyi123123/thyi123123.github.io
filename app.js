@@ -154,7 +154,7 @@ function renderPrices() {
 }
 
 function contactForm() {
-  return `<form class="card form" method="post" action="https://formsubmit.co/site35665@gmail.com">
+  return `<form class="card form" method="post" action="${adminOrigin ? adminOrigin + '/inquiry' : 'https://formsubmit.co/site35665@gmail.com'}">
     <input type="hidden" name="_subject" value="site">
     <label class="field"><span>Name</span><input type="text" name="name" autocomplete="name"></label>
     <label class="field"><span>Company</span><input type="text" name="company" autocomplete="organization"></label>
@@ -236,30 +236,12 @@ document.querySelector(".nav-toggle").addEventListener("click", event => {
 
 
 window.addEventListener("hashchange", render);
-function renderBackOffice(view) {
-  const repo = "https://github.com/thyi123123/thyi123123.github.io";
-  const grid = view === "grid";
-  const list = document.createElement("ol");
-  list.className = grid ? "library-grid" : "library-list";
-  for (const filename of window.galleryUploads || []) {
-    const item = document.createElement("li");
-    const link = document.createElement("a");
-    link.href = repo + "/blob/main/gallery/" + encodeURIComponent(filename);
-    const thumb = document.createElement("img");
-    thumb.src = "gallery/" + encodeURIComponent(filename);
-    thumb.width = 72;
-    thumb.height = 48;
-    thumb.alt = "";
-    link.append(thumb, filename.replace(/\.[^.]+$/, "").replace(/[-_]/g, " "));
-    item.append(link);
-    list.append(item);
+const adminOrigin = window.IR_ADMIN_ORIGIN || "";
+function renderBackOffice() {
+  if (adminOrigin) {
+    location.replace(adminOrigin);
+    return "<p>Opening secure sign-in...</p>";
   }
-  return `<section class="page gallery-admin"><header><small>Back office</small><h1>Photo library</h1></header><div class="actions">
-    <a class="btn primary" href="${repo}/upload/main/gallery">Upload photos</a>
-    <a class="btn secondary" href="${repo}/edit/main/gallery/order.json">Edit slideshow order</a></div>
-    <p>Changes are published through GitHub and require repository write access.</p>
-    <div class="library-bar"><h2>Published order <small>(${list.children.length})</small></h2>
-    <nav aria-label="Photo library view"><a href="#admin/list" aria-current="${grid ? "false" : "page"}">List</a><a href="#admin/grid" aria-current="${grid ? "page" : "false"}">Grid</a></nav></div>
-    ${list.children.length ? list.outerHTML : "<p>No photos published yet.</p>"}</section>`;
+  return pageHero("Admin sign-in", "Private sign-in is not connected yet.");
 }
 render();
